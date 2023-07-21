@@ -1,4 +1,5 @@
-![Logo](https://sophie.ovgu.de/static/images/MTV.svg)
+![MTVE](https://github.com/MaXLab-OVGU/MTVE/assets/6794984/c991a486-f812-483b-869f-16cdac575b12)
+
 # MTVE - Magdeburg Tool for Videoexperiments
 
 MTVE is a software tool (citeware) for economic experiments facilitating researchers to gather
