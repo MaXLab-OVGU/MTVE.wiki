@@ -6,7 +6,7 @@ Currently MTVE allows up to 5 participant in one room.
 ### 2. Browser settings
 MTVE needs access to the camera and microphone. Recordings and/or videocommunication can be buggy if the permission is granted during a conversation. It is highly recommended to adjust the permissions beforehand.
 In order to process local recordings Automatic downloads needs to be enabled. (Chrome: This can be combined with the download bubble chrome://flags/ -> Enable download bubble -> Enable in order to minimize visual 
-impact for participants). MTVE can be used in oTree experiments and is showcased here (todo: Link). This implementation was tested using Chrome (Version 115.0.5790.102). The website permissions need to be changed to 
+impact for participants). MTVE can be used in oTree experiments and is showcased [here](https://github.com/MaXLab-OVGU/MTVE/wiki/oTree-&-zTree-Integration). This implementation was tested using Chrome (Version 115.0.5790.102). The website permissions need to be changed to 
 allow Pop-ups and redirects 
 
 ### 3. Video resolution and FPS
