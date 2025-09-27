@@ -1,7 +1,6 @@
 ## Installation
 
-The tutorial sets up the app on a server with domain name – videoapp.domain.com, with user – videoapp_user. 
-Change the above two values from the locations below based on your setup. 
+Follow the tutorial to run the MTVE application and the transcription utility.
 
 ### Prerequisites
 
