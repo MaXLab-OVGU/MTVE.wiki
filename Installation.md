@@ -5,19 +5,39 @@ Change the above two values from the locations below based on your setup.
 
 ### Prerequisites
 
-#### 1. Python 3.8
-#### 2. MySQL [(Reference)](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-20-04)
+#### 1. MySQL [(Reference)](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-20-04)
+#### 2. Docker [(Reference)](https://docs.docker.com/engine/install/ubuntu/)
 
-Follow the steps below to create user, database and grant access of that database to the user
+Follow the steps below to create user, database and grant access of that database to the user.
 
 ```
 mysql -u root -p 
-CREATE USER 'username'@'localhost' IDENTIFIED BY 'username'; 
-CREATE DATABASE database_name; 
-GRANT ALL PRIVILEGES ON database_name.* TO 'username'@'localhost'; 
-FLUSH PRIVILEGES; 
+CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
+CREATE USER 'username'@'172.18.%' IDENTIFIED BY 'password';
+CREATE USER 'username'@'172.17.%' IDENTIFIED BY 'password';
+CREATE DATABASE database_name;
+GRANT ALL PRIVILEGES ON database_name.* TO 'username'@'localhost';
+GRANT ALL PRIVILEGES ON database_name.* TO 'username'@'172.18.%';
+GRANT ALL PRIVILEGES ON database_name.* TO 'username'@'172.17.%';
+FLUSH PRIVILEGES;
 exit;
 ```
+Note: Docker containers usually communicate over the default bridge networks (172.17.0.0/16, 172.18.0.0/16, etc.).
+To allow containers to connect to MySQL, you need to grant access to these network ranges as well.
+
+2. Configure MySQL to accept external connections
+
+Edit MySQL configuration file (usually /etc/mysql/mysql.conf.d/mysqld.cnf or /etc/my.cnf), and set:
+```
+bind-address = 0.0.0.0
+```
+
+3. Allow MySQL port in the firewall
+If you’re using UFW, run:
+```
+sudo ufw allow 3306
+```
+
 
 #### 3. Python virtualenv library
     
